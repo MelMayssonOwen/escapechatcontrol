@@ -130,7 +130,8 @@ ${altLocaleTags}
 ${renderJsonLd(locale, c)}
 </script>
 <style>${PAGE_CSS}</style>
-<script defer src="/stats/script.js" data-website-id="ff4fc1c2-2a81-4907-aee1-2d36c582cbbe" data-host-url="https://escapechatcontrol.com/stats"></script>
+<script src="/tracking.js"></script>
+<script defer src="/stats/script.js" data-website-id="ff4fc1c2-2a81-4907-aee1-2d36c582cbbe" data-host-url="/stats" data-auto-pageview="false" data-exclude-search="true" data-exclude-hash="true" data-before-send="sanitizeUmamiPayload"></script>
 </head>
 <body>
 
@@ -207,6 +208,10 @@ ${ladderItems}
   <form class="subform" id="subform" data-locale="${locale}">
     <label for="email" style="position:absolute;left:-9999px">${c.subscribe.emailLabel}</label>
     <input type="email" id="email" name="email" placeholder="${escapeAttr(c.subscribe.placeholder)}" required autocomplete="email">
+    <label class="attribution-consent" for="attribution-consent">
+      <input type="checkbox" id="attribution-consent" name="attribution-consent" value="yes">
+      <span>${c.subscribe.attributionConsent}</span>
+    </label>
     <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:1px;width:1px">
     <button type="submit">${c.subscribe.button}</button>
   </form>
@@ -244,12 +249,13 @@ ${sourceItems}
     var email=document.getElementById('email').value.trim();
     var hp=document.getElementById('website').value;
     msg.textContent=MSG.subscribing;
-    fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,website:hp,locale:loc})})
+    var attribution=window.EscapeChatTrackingBrowser?window.EscapeChatTrackingBrowser.signupAttribution():{consent_state:'denied'};
+    fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,website:hp,locale:loc,attribution:attribution})})
       .then(function(r){return r.json().catch(function(){return{};}).then(function(b){return{ok:r.ok,body:b};});})
       .then(function(res){
         if(res.ok){
-          msg.textContent=MSG.done;form.reset();
-          try{if(window.umami&&typeof window.umami.track==='function'){window.umami.track('lead_submitted',{form:'subscribe',location:window.location.pathname});}}catch(e){}
+          msg.textContent=MSG.done;document.getElementById('email').value='';
+          try{if(window.EscapeChatTrackingBrowser){window.EscapeChatTrackingBrowser.leadSubmitted(attribution);}}catch(e){}
         }
         else{msg.textContent=(res.body&&res.body.error)||MSG.generic;}
       })

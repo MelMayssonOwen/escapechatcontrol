@@ -6,11 +6,12 @@
   "scripts": {
     "build": "npm run typecheck && node scripts/build-site.mjs && node scripts/validate-geo.mjs",
     "typecheck": "node --check server/index.mjs",
+    "test": "node --test",
     "build-site": "node scripts/build-site.mjs",
     "start": "node server/index.mjs",
     "dev": "PORT=8787 node server/index.mjs"
   },
   "dependencies": {
-    "resend": "^4.0.0"
+    "resend": "^6.34.1"
   }
 }

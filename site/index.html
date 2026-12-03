@@ -186,6 +186,8 @@ td:first-child{font-weight:600;white-space:nowrap}
 .subscribe p{max-width:52ch}
 .subform{display:flex;gap:10px;margin-top:24px;max-width:480px;flex-wrap:wrap}
 .subform input{flex:1;min-width:220px;padding:12px 14px;font-size:16px;font-family:var(--mono);background:transparent;border:1px solid color-mix(in srgb,var(--paper) 50%,transparent);color:inherit}
+.subform .attribution-consent{display:flex;align-items:flex-start;gap:10px;flex-basis:100%;font-size:13px;line-height:1.5;color:color-mix(in srgb,var(--paper) 82%,transparent)}
+.subform .attribution-consent input{flex:0 0 auto;min-width:0;width:18px;height:18px;margin:2px 0 0;padding:0;accent-color:var(--paper)}
 .subform input::placeholder{color:color-mix(in srgb,var(--paper) 45%,transparent)}
 .subform button{padding:12px 22px;font-size:15px;font-weight:700;background:var(--paper);color:var(--ink);border:none;cursor:pointer}
 .subform button:hover{opacity:.9}
@@ -197,7 +199,8 @@ td:first-child{font-weight:600;white-space:nowrap}
 footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 footer .wrap-wide{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 </style>
-<script defer src="/stats/script.js" data-website-id="ff4fc1c2-2a81-4907-aee1-2d36c582cbbe" data-host-url="https://escapechatcontrol.com/stats"></script>
+<script src="/tracking.js"></script>
+<script defer src="/stats/script.js" data-website-id="ff4fc1c2-2a81-4907-aee1-2d36c582cbbe" data-host-url="/stats" data-auto-pageview="false" data-exclude-search="true" data-exclude-hash="true" data-before-send="sanitizeUmamiPayload"></script>
 </head>
 <body>
 
@@ -297,9 +300,9 @@ footer .wrap-wide{display:flex;justify-content:space-between;gap:14px;flex-wrap:
   <p class="seclabel">Section — the escape ladder</p>
   <h2>Five steps, easiest first</h2>
   <ol class="ladder">
-    <li><div><h3>Stop feeding the services that opt in</h3><p class="effort">Minutes · free</p><p>Move private conversations to <a href="https://signal.org" data-umami-event="cta_click" data-umami-event-cta="switch-signal" data-umami-event-location="#ladder">Signal</a> and private mail to <a href="https://proton.me" data-umami-event="cta_click" data-umami-event-cta="switch-proton" data-umami-event-location="#ladder">Proton</a> or <a href="https://tuta.com" data-umami-event="cta_click" data-umami-event-cta="switch-tuta" data-umami-event-location="#ladder">Tuta</a>. Gmail, Instagram DM and Snapchat participated in content scanning for years — this step matters regardless of any future vote.</p></div></li>
-    <li><div><h3>Bring your people with you</h3><p class="effort">An afternoon · free</p><p>An encrypted messenger you use alone is useless. Move your three most important group chats. For anything genuinely sensitive, use <a href="https://simplex.chat" data-umami-event="cta_click" data-umami-event-cta="switch-simplex" data-umami-event-location="#ladder">SimpleX</a> — no phone number, no username, no account tied to you.</p></div></li>
-    <li><div><h3>Shrink the surveillance you already carry</h3><p class="effort">A weekend · a supported Pixel</p><p><a href="https://grapheneos.org" data-umami-event="cta_click" data-umami-event-cta="switch-grapheneos" data-umami-event-location="#ladder">GrapheneOS</a> removes Google’s telemetry layer. Be clear-eyed: this does not defeat in-app scanning — it removes a bigger, already-active layer underneath it.</p></div></li>
+    <li><div><h3>Stop feeding the services that opt in</h3><p class="effort">Minutes · free</p><p>Move private conversations to <a href="https://signal.org" data-track-element="signal">Signal</a> and private mail to <a href="https://proton.me" data-track-element="proton">Proton</a> or <a href="https://tuta.com" data-track-element="tuta">Tuta</a>. Gmail, Instagram DM and Snapchat participated in content scanning for years — this step matters regardless of any future vote.</p></div></li>
+    <li><div><h3>Bring your people with you</h3><p class="effort">An afternoon · free</p><p>An encrypted messenger you use alone is useless. Move your three most important group chats. For anything genuinely sensitive, use <a href="https://simplex.chat" data-track-element="simplex">SimpleX</a> — no phone number, no username, no account tied to you.</p></div></li>
+    <li><div><h3>Shrink the surveillance you already carry</h3><p class="effort">A weekend · a supported Pixel</p><p><a href="https://grapheneos.org" data-track-element="grapheneos">GrapheneOS</a> removes Google’s telemetry layer. Be clear-eyed: this does not defeat in-app scanning — it removes a bigger, already-active layer underneath it.</p></div></li>
     <li><div><h3>Practice metadata discipline</h3><p class="effort">Ongoing · free</p><p>Who you talk to and when leaks even from encrypted apps. Separate identities per context. Verify safety numbers in person for anyone sensitive. Treat access to any centrally-run app as revocable.</p></div></li>
     <li><div><h3>Run your own infrastructure</h3><p class="effort">Weeks · sysadmin skills</p><p>A self-hosted Matrix or XMPP server for a small trusted circle is the only rung that doesn’t rest on some company’s promise to resist. You become the provider — plausibly outside the rules’ commercial scope, though that reading is untested.</p></div></li>
   </ol>
@@ -312,6 +315,10 @@ footer .wrap-wide{display:flex;justify-content:space-between;gap:14px;flex-wrap:
   <form class="subform" id="subform" data-locale="en">
     <label for="email" style="position:absolute;left:-9999px">Email address</label>
     <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+    <label class="attribution-consent" for="attribution-consent">
+      <input type="checkbox" id="attribution-consent" name="attribution-consent" value="yes">
+      <span>Optional: let us link your campaign tags, referring hostname and landing page to your email with our email provider, Resend, so we can measure which channels bring signups. We save only the type of ad click ID, never its value or a full URL. Leave this unchecked to keep source details off your email record. To withdraw later, email corrections@escapechatcontrol.com.</span>
+    </label>
     <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:1px;width:1px">
     <button type="submit">Get the alert</button>
   </form>
@@ -349,7 +356,7 @@ footer .wrap-wide{display:flex;justify-content:space-between;gap:14px;flex-wrap:
 </main>
 
 <footer><div class="wrap-wide">
-  <span>Nonpartisan. No ads. Anonymous, cookie-free analytics only — self-hosted, never shared or sold.</span>
+  <span>Nonpartisan. No ads. Cookie-free, self-hosted analytics record page views and fixed link clicks. Optional source details are saved with your email by Resend, our email provider; no full URLs or raw ad click IDs. We do not sell this data. Privacy requests: <a href="mailto:corrections@escapechatcontrol.com">corrections@escapechatcontrol.com</a>.</span>
   <span>Built by <a href="https://x.com/melowen" rel="me">Mel</a> · <span class="mono">v2026.07.10</span></span>
 </div></footer>
 
@@ -364,12 +371,13 @@ footer .wrap-wide{display:flex;justify-content:space-between;gap:14px;flex-wrap:
     var email=document.getElementById('email').value.trim();
     var hp=document.getElementById('website').value;
     msg.textContent=MSG.subscribing;
-    fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,website:hp,locale:loc})})
+    var attribution=window.EscapeChatTrackingBrowser?window.EscapeChatTrackingBrowser.signupAttribution():{consent_state:'denied'};
+    fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,website:hp,locale:loc,attribution:attribution})})
       .then(function(r){return r.json().catch(function(){return{};}).then(function(b){return{ok:r.ok,body:b};});})
       .then(function(res){
         if(res.ok){
-          msg.textContent=MSG.done;form.reset();
-          try{if(window.umami&&typeof window.umami.track==='function'){window.umami.track('lead_submitted',{form:'subscribe',location:window.location.pathname});}}catch(e){}
+          msg.textContent=MSG.done;document.getElementById('email').value='';
+          try{if(window.EscapeChatTrackingBrowser){window.EscapeChatTrackingBrowser.leadSubmitted(attribution);}}catch(e){}
         }
         else{msg.textContent=(res.body&&res.body.error)||MSG.generic;}
       })

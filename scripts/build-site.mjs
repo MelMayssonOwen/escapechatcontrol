@@ -3,7 +3,7 @@
 // sitemap.xml with hreflang alternates for every live locale. This is the
 // single generation mechanism for the site — never hand-edit the generated
 // HTML in site/.
-import { writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { writeFileSync, mkdirSync, existsSync, copyFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderPage } from "./render-page.mjs";
@@ -43,6 +43,8 @@ ${urls}
 }
 
 async function main() {
+  copyFileSync(resolve(ROOT, "server/attribution.cjs"), resolve(SITE, "tracking.js"));
+  console.log("built site/tracking.js");
   const contentByLocale = {};
   for (const locale of LOCALES) {
     contentByLocale[locale] = await loadContent(locale);

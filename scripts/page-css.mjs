@@ -107,6 +107,8 @@ td:first-child{font-weight:600;white-space:nowrap}
 .subscribe p{max-width:52ch}
 .subform{display:flex;gap:10px;margin-top:24px;max-width:480px;flex-wrap:wrap}
 .subform input{flex:1;min-width:220px;padding:12px 14px;font-size:16px;font-family:var(--mono);background:transparent;border:1px solid color-mix(in srgb,var(--paper) 50%,transparent);color:inherit}
+.subform .attribution-consent{display:flex;align-items:flex-start;gap:10px;flex-basis:100%;font-size:13px;line-height:1.5;color:color-mix(in srgb,var(--paper) 82%,transparent)}
+.subform .attribution-consent input{flex:0 0 auto;min-width:0;width:18px;height:18px;margin:2px 0 0;padding:0;accent-color:var(--paper)}
 .subform input::placeholder{color:color-mix(in srgb,var(--paper) 45%,transparent)}
 .subform button{padding:12px 22px;font-size:15px;font-weight:700;background:var(--paper);color:var(--ink);border:none;cursor:pointer}
 .subform button:hover{opacity:.9}

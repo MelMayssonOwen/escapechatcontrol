@@ -14,12 +14,15 @@
  * The proxy destination is always the real umami.opsibyte.com hostname —
  * never an internal/sslip address, which 404s at the edge.
  */
-import { createServer } from "node:http";
+import { createServer as createHttpServer } from "node:http";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { resolve, join, extname, relative } from "node:path";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Resend } from "resend";
+import attribution from "./attribution.cjs";
+
+const { sanitizeUmamiPayload, sanitizeAttributionPayload, flattenAttribution, mergeStoredAndIncoming, clearAttributionProperties } = attribution;
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const PORT = Number(process.env.PORT || 80);
@@ -62,9 +65,9 @@ const FILES = new Map();
 // sslip.io address is decommissioned and 404s silently at the edge.
 const UMAMI_ORIGIN = "https://umami.opsibyte.com";
 
-async function proxyUmamiScript(req, res) {
+async function proxyUmamiScript(req, res, fetchFn = fetch) {
   try {
-    const upstream = await fetch(`${UMAMI_ORIGIN}/script.js`);
+    const upstream = await fetchFn(`${UMAMI_ORIGIN}/script.js`);
     const body = Buffer.from(await upstream.arrayBuffer());
     res.writeHead(upstream.status, {
       "Content-Type": upstream.headers.get("content-type") || "application/javascript",
@@ -78,18 +81,24 @@ async function proxyUmamiScript(req, res) {
   }
 }
 
-function proxyUmamiSend(req, res) {
+function proxyUmamiSend(req, res, fetchFn = fetch) {
   let raw = "";
   req.on("data", (c) => { raw += c; if (raw.length > 65536) req.destroy(); });
   req.on("end", async () => {
     try {
-      const upstream = await fetch(`${UMAMI_ORIGIN}/api/send`, {
+      const incoming = JSON.parse(raw);
+      const payload = sanitizeUmamiPayload(incoming?.type, incoming?.payload);
+      if (!payload) {
+        res.writeHead(204, { "Cache-Control": "no-store" });
+        return res.end();
+      }
+      const upstream = await fetchFn(`${UMAMI_ORIGIN}/api/send`, {
         method: "POST",
         headers: {
           "Content-Type": req.headers["content-type"] || "application/json",
           "User-Agent": req.headers["user-agent"] || "",
         },
-        body: raw,
+        body: JSON.stringify({ type: incoming.type, payload }),
       });
       const body = Buffer.from(await upstream.arrayBuffer());
       res.writeHead(upstream.status, {
@@ -194,19 +203,65 @@ function redirect301(res, location) {
   res.writeHead(301, {
     Location: location,
     "X-Content-Type-Options": "nosniff",
-    "Referrer-Policy": "no-referrer",
+    // Preserve only the referring origin across canonical-host redirects so
+    // the landing page can capture its hostname without exposing paths.
+    "Referrer-Policy": "origin",
   });
   res.end();
 }
 
-const server = createServer((req, res) => {
+function isDuplicateContactError(error) {
+  return error?.statusCode === 409 || /already|exists|duplicate|conflict/i.test(String(error?.message || error?.name || ""));
+}
+
+function providerErrorCode(error) {
+  return Number.isInteger(error?.statusCode) ? error.statusCode : "unknown";
+}
+
+async function saveSignupContact(client, targetAudienceId, email, sourceAttribution) {
+  const base = { email, audienceId: targetAudienceId, unsubscribed: false };
+  const consentGranted = sourceAttribution?.consent_state === "granted";
+  const normalized = consentGranted ? sanitizeAttributionPayload(sourceAttribution) : null;
+  const deniedConsentProperties = () => ({
+    attribution_consent: "denied",
+    attribution_consent_at: new Date().toISOString(),
+    attribution_schema_version: "1",
+  });
+  const withdrawnProperties = () => ({
+    ...clearAttributionProperties(),
+    attribution_consent_at: new Date().toISOString(),
+  });
+  const createProperties = normalized
+    ? flattenAttribution(normalized)
+    : deniedConsentProperties();
+  const created = await client.contacts.create({ ...base, properties: createProperties });
+  if (!created?.error) return { ok: true, duplicate: false };
+  if (!isDuplicateContactError(created.error)) return { ok: false, error: created.error };
+
+  const existing = await client.contacts.get({ audienceId: targetAudienceId, email });
+  if (!existing?.data || existing.error) return { ok: false, error: existing?.error || { statusCode: "unknown" } };
+  const properties = existing.data.properties || {};
+  const updatedProperties = normalized
+    ? flattenAttribution(mergeStoredAndIncoming(properties, normalized))
+    : withdrawnProperties();
+  const updated = await client.contacts.update({
+    ...base,
+    properties: updatedProperties,
+  });
+  return updated?.error
+    ? { ok: false, error: updated.error }
+    : { ok: true, duplicate: true };
+}
+
+export function createAppServer({ resendClient = resend, configuredAudienceId = audienceId, fetchFn = fetch } = {}) {
+  return createHttpServer((req, res) => {
   const url = new URL(req.url, "http://localhost");
 
   if (req.method === "GET" && url.pathname === "/stats/script.js") {
-    return proxyUmamiScript(req, res);
+    return proxyUmamiScript(req, res, fetchFn);
   }
   if (req.method === "POST" && url.pathname === "/stats/api/send") {
-    return proxyUmamiSend(req, res);
+    return proxyUmamiSend(req, res, fetchFn);
   }
 
   if (req.method === "POST" && url.pathname === "/api/subscribe") {
@@ -215,35 +270,34 @@ const server = createServer((req, res) => {
     let raw = "";
     req.on("data", (c) => { raw += c; if (raw.length > 4096) req.destroy(); });
     req.on("end", async () => {
-      let email, honeypot, locale;
+      let email, honeypot, locale, sourceAttribution;
       try {
         const parsed = JSON.parse(raw);
         email = parsed?.email?.trim()?.toLowerCase();
         honeypot = parsed?.website;
         locale = typeof parsed?.locale === "string" ? parsed.locale : "en";
+        sourceAttribution = parsed?.attribution;
       } catch { /* fall through */ }
       // Bots fill the hidden field; tell them it worked and do nothing.
       if (honeypot) return send(res, 200, { ok: true });
       if (!email || !EMAIL_RE.test(email) || email.length > 254) {
         return send(res, 400, { error: msg(locale, "invalidEmail") });
       }
-      if (!resend || !audienceId) {
+      if (!resendClient || !configuredAudienceId) {
         console.error("[subscribe] misconfigured: missing RESEND_API_KEY or RESEND_AUDIENCE_ID");
         return send(res, 500, { error: msg(locale, "down") });
       }
       try {
         globalCount++;
-        const { error } = await resend.contacts.create({ email, audienceId, unsubscribed: false });
-        // Resend returns an error for duplicates on some plans; a repeat
-        // subscriber is a success from the visitor's point of view.
-        if (error && !/already|exists|duplicate/i.test(error.message || "")) {
-          console.error("[subscribe] resend error:", error);
+        const result = await saveSignupContact(resendClient, configuredAudienceId, email, sourceAttribution);
+        if (!result.ok) {
+          console.error("[subscribe] Resend request failed, status:", providerErrorCode(result.error));
           return send(res, 502, { error: msg(locale, "failed") });
         }
-        console.log("[subscribe] ok (+1 contact)");
+        console.log("[subscribe] ok");
         return send(res, 200, { ok: true });
       } catch (err) {
-        console.error("[subscribe] error:", err);
+        console.error("[subscribe] request failed, status:", providerErrorCode(err));
         return send(res, 502, { error: msg(locale, "failed") });
       }
     });
@@ -287,6 +341,10 @@ const server = createServer((req, res) => {
     "Referrer-Policy": "no-referrer",
   });
   res.end(req.method === "HEAD" ? undefined : file.body);
-});
+  });
+}
 
-server.listen(PORT, () => console.log(`escapechatcontrol listening on :${PORT} (${FILES.size} files cached)`));
+const server = createAppServer();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  server.listen(PORT, () => console.log(`escapechatcontrol listening on :${PORT} (${FILES.size} files cached)`));
+}

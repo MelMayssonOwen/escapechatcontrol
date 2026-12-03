@@ -103,9 +103,9 @@ export default {
     seclabel: "Sezione — la scala di fuga",
     h2: "Cinque passi, dal più semplice",
     steps: [
-      { h3: "Smetti di alimentare i servizi che aderiscono", effort: "Minuti · gratis", html: `Sposta le conversazioni private su <a href="https://signal.org" data-umami-event="cta_click" data-umami-event-cta="switch-signal" data-umami-event-location="#ladder">Signal</a> e la posta privata su <a href="https://proton.me" data-umami-event="cta_click" data-umami-event-cta="switch-proton" data-umami-event-location="#ladder">Proton</a> o <a href="https://tuta.com" data-umami-event="cta_click" data-umami-event-cta="switch-tuta" data-umami-event-location="#ladder">Tuta</a>. Gmail, Instagram DM e Snapchat hanno partecipato alla scansione dei contenuti per anni — questo passo conta a prescindere da qualsiasi voto futuro.` },
-      { h3: "Porta con te le persone con cui parli", effort: "Un pomeriggio · gratis", html: `Una messaggeria cifrata che usi da solo è inutile. Sposta le tue tre chat di gruppo più importanti. Per tutto ciò che è davvero sensibile, usa <a href="https://simplex.chat" data-umami-event="cta_click" data-umami-event-cta="switch-simplex" data-umami-event-location="#ladder">SimpleX</a> — nessun numero di telefono, nessun nome utente, nessun account collegato a te.` },
-      { h3: "Riduci la sorveglianza che porti già con te", effort: "Un weekend · un Pixel supportato", html: `<a href="https://grapheneos.org" data-umami-event="cta_click" data-umami-event-cta="switch-grapheneos" data-umami-event-location="#ladder">GrapheneOS</a> rimuove il livello di telemetria di Google. Sii lucido: questo non sconfigge la scansione dentro le app — rimuove un livello più ampio e già attivo che sta sotto.` },
+      { h3: "Smetti di alimentare i servizi che aderiscono", effort: "Minuti · gratis", html: `Sposta le conversazioni private su <a href="https://signal.org" data-track-element="signal">Signal</a> e la posta privata su <a href="https://proton.me" data-track-element="proton">Proton</a> o <a href="https://tuta.com" data-track-element="tuta">Tuta</a>. Gmail, Instagram DM e Snapchat hanno partecipato alla scansione dei contenuti per anni — questo passo conta a prescindere da qualsiasi voto futuro.` },
+      { h3: "Porta con te le persone con cui parli", effort: "Un pomeriggio · gratis", html: `Una messaggeria cifrata che usi da solo è inutile. Sposta le tue tre chat di gruppo più importanti. Per tutto ciò che è davvero sensibile, usa <a href="https://simplex.chat" data-track-element="simplex">SimpleX</a> — nessun numero di telefono, nessun nome utente, nessun account collegato a te.` },
+      { h3: "Riduci la sorveglianza che porti già con te", effort: "Un weekend · un Pixel supportato", html: `<a href="https://grapheneos.org" data-track-element="grapheneos">GrapheneOS</a> rimuove il livello di telemetria di Google. Sii lucido: questo non sconfigge la scansione dentro le app — rimuove un livello più ampio e già attivo che sta sotto.` },
       { h3: "Applica disciplina sui metadati", effort: "Continuo · gratis", html: "Con chi parli e quando trapela anche dalle app cifrate. Separa le identità per contesto. Verifica di persona i numeri di sicurezza per chiunque sia sensibile. Considera l’accesso a qualsiasi app gestita centralmente come revocabile." },
       { h3: "Gestisci la tua infrastruttura", effort: "Settimane · competenze da sysadmin", html: "Un server Matrix o XMPP autogestito per una piccola cerchia fidata è l’unico gradino che non si basa sulla promessa di resistenza di un’azienda. Diventi tu stesso il fornitore — plausibilmente fuori dall’ambito commerciale delle regole, anche se questa interpretazione non è mai stata testata." },
     ],
@@ -117,6 +117,7 @@ export default {
     emailLabel: "Indirizzo email",
     placeholder: "tu@esempio.com",
     button: "Ricevi l’avviso",
+    attributionConsent: "Facoltativo: consenti di associare alla tua email, presso il nostro fornitore di posta Resend, i tag della campagna, il nome host di provenienza e la pagina di ingresso, per misurare quali canali portano iscrizioni. Salviamo solo il tipo di identificativo del clic pubblicitario, mai il suo valore né URL completi. Lascia la casella deselezionata per non associare queste fonti alla tua email. Per revocare il consenso in seguito, scrivi a corrections@escapechatcontrol.com.",
     js: {
       subscribing: "Iscrizione in corso…",
       done: "Fatto. Ti scriveremo quando qualcosa cambia — e non prima.",
@@ -153,7 +154,7 @@ export default {
     ],
   },
   footer: {
-    tagline: `Imparziale. Nessuna pubblicità. Solo analisi anonime e senza cookie — autogestite, mai condivise o vendute.`,
+    tagline: `Imparziale. Nessuna pubblicità. Le analisi interne senza cookie registrano le pagine viste e i clic su link fissi. Le fonti facoltative sono salvate con la tua email da Resend, il nostro fornitore di posta; senza URL completi né identificativi di clic pubblicitari. Non vendiamo questi dati. Richieste sulla privacy: <a href="mailto:corrections@escapechatcontrol.com">corrections@escapechatcontrol.com</a>.`,
     builtBy: `Realizzato da <a href="https://x.com/melowen" rel="me">Mel</a> · <span class="mono">v2026.07.10</span>`,
   },
 };

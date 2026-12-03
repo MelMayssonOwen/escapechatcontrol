@@ -103,9 +103,9 @@ export default {
     seclabel: "Secção — a escada de fuga",
     h2: "Cinco passos, do mais fácil ao mais difícil",
     steps: [
-      { h3: "Deixe de alimentar os serviços que participam", effort: "Minutos · grátis", html: `Mude as suas conversas privadas para o <a href="https://signal.org" data-umami-event="cta_click" data-umami-event-cta="switch-signal" data-umami-event-location="#ladder">Signal</a> e o seu correio privado para o <a href="https://proton.me" data-umami-event="cta_click" data-umami-event-cta="switch-proton" data-umami-event-location="#ladder">Proton</a> ou o <a href="https://tuta.com" data-umami-event="cta_click" data-umami-event-cta="switch-tuta" data-umami-event-location="#ladder">Tuta</a>. O Gmail, o Instagram DM e o Snapchat participaram na análise de conteúdos durante anos — este passo importa independentemente de qualquer votação futura.` },
-      { h3: "Leve consigo as pessoas com quem fala", effort: "Uma tarde · grátis", html: `Uma aplicação de mensagens encriptada que só você utiliza é inútil. Mude as suas três conversas de grupo mais importantes. Para tudo o que for genuinamente sensível, use o <a href="https://simplex.chat" data-umami-event="cta_click" data-umami-event-cta="switch-simplex" data-umami-event-location="#ladder">SimpleX</a> — sem número de telefone, sem nome de utilizador, sem conta ligada a si.` },
-      { h3: "Reduza a vigilância que já transporta consigo", effort: "Um fim de semana · um Pixel compatível", html: `O <a href="https://grapheneos.org" data-umami-event="cta_click" data-umami-event-cta="switch-grapheneos" data-umami-event-location="#ladder">GrapheneOS</a> remove a camada de telemetria da Google. Seja realista: isto não neutraliza a análise dentro das aplicações — remove uma camada maior, já ativa, por baixo dela.` },
+      { h3: "Deixe de alimentar os serviços que participam", effort: "Minutos · grátis", html: `Mude as suas conversas privadas para o <a href="https://signal.org" data-track-element="signal">Signal</a> e o seu correio privado para o <a href="https://proton.me" data-track-element="proton">Proton</a> ou o <a href="https://tuta.com" data-track-element="tuta">Tuta</a>. O Gmail, o Instagram DM e o Snapchat participaram na análise de conteúdos durante anos — este passo importa independentemente de qualquer votação futura.` },
+      { h3: "Leve consigo as pessoas com quem fala", effort: "Uma tarde · grátis", html: `Uma aplicação de mensagens encriptada que só você utiliza é inútil. Mude as suas três conversas de grupo mais importantes. Para tudo o que for genuinamente sensível, use o <a href="https://simplex.chat" data-track-element="simplex">SimpleX</a> — sem número de telefone, sem nome de utilizador, sem conta ligada a si.` },
+      { h3: "Reduza a vigilância que já transporta consigo", effort: "Um fim de semana · um Pixel compatível", html: `O <a href="https://grapheneos.org" data-track-element="grapheneos">GrapheneOS</a> remove a camada de telemetria da Google. Seja realista: isto não neutraliza a análise dentro das aplicações — remove uma camada maior, já ativa, por baixo dela.` },
       { h3: "Pratique disciplina de metadados", effort: "Contínuo · grátis", html: "Com quem fala e quando é algo que vaza mesmo a partir de aplicações encriptadas. Separe identidades por contexto. Verifique presencialmente os números de segurança para contactos sensíveis. Trate o acesso a qualquer aplicação de gestão centralizada como algo revogável." },
       { h3: "Corra a sua própria infraestrutura", effort: "Semanas · conhecimentos de administração de sistemas", html: "Um servidor Matrix ou XMPP autoalojado para um pequeno círculo de confiança é o único degrau que não depende da promessa de resistência de uma empresa. Você torna-se o prestador de serviço — plausivelmente fora do âmbito comercial das regras, embora essa interpretação ainda não tenha sido testada." },
     ],
@@ -117,6 +117,7 @@ export default {
     emailLabel: "Endereço de email",
     placeholder: "nome@exemplo.com",
     button: "Receber o alerta",
+    attributionConsent: "Opcional: permita que associemos ao seu email, no nosso fornecedor de email Resend, as etiquetas da campanha, o nome do host de referência e a página de entrada, para medir quais canais geram inscrições. Guardamos apenas o tipo de identificador de clique publicitário, nunca o seu valor nem URLs completas. Deixe a caixa desmarcada para manter estas origens fora do seu registo. Para retirar o consentimento mais tarde, escreva para corrections@escapechatcontrol.com.",
     js: {
       subscribing: "A subscrever…",
       done: "Feito. Vamos contactá-lo quando algo mudar — e não antes.",
@@ -153,7 +154,7 @@ export default {
     ],
   },
   footer: {
-    tagline: `Apartidário. Sem anúncios. Apenas análises anónimas e sem cookies — auto-hospedadas, nunca partilhadas ou vendidas.`,
+    tagline: `Apartidário. Sem anúncios. As análises próprias e sem cookies registam páginas vistas e cliques em ligações fixas. As origens opcionais ficam guardadas com o seu email na Resend, o nosso fornecedor de email; sem URLs completas nem identificadores de clique publicitário. Não vendemos estes dados. Pedidos de privacidade: <a href="mailto:corrections@escapechatcontrol.com">corrections@escapechatcontrol.com</a>.`,
     builtBy: `Construído por <a href="https://x.com/melowen" rel="me">Mel</a> · <span class="mono">v2026.07.10</span>`,
   },
 };

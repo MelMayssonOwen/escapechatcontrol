@@ -186,6 +186,8 @@ td:first-child{font-weight:600;white-space:nowrap}
 .subscribe p{max-width:52ch}
 .subform{display:flex;gap:10px;margin-top:24px;max-width:480px;flex-wrap:wrap}
 .subform input{flex:1;min-width:220px;padding:12px 14px;font-size:16px;font-family:var(--mono);background:transparent;border:1px solid color-mix(in srgb,var(--paper) 50%,transparent);color:inherit}
+.subform .attribution-consent{display:flex;align-items:flex-start;gap:10px;flex-basis:100%;font-size:13px;line-height:1.5;color:color-mix(in srgb,var(--paper) 82%,transparent)}
+.subform .attribution-consent input{flex:0 0 auto;min-width:0;width:18px;height:18px;margin:2px 0 0;padding:0;accent-color:var(--paper)}
 .subform input::placeholder{color:color-mix(in srgb,var(--paper) 45%,transparent)}
 .subform button{padding:12px 22px;font-size:15px;font-weight:700;background:var(--paper);color:var(--ink);border:none;cursor:pointer}
 .subform button:hover{opacity:.9}
@@ -197,7 +199,8 @@ td:first-child{font-weight:600;white-space:nowrap}
 footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 footer .wrap-wide{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 </style>
-<script defer src="/stats/script.js" data-website-id="ff4fc1c2-2a81-4907-aee1-2d36c582cbbe" data-host-url="https://escapechatcontrol.com/stats"></script>
+<script src="/tracking.js"></script>
+<script defer src="/stats/script.js" data-website-id="ff4fc1c2-2a81-4907-aee1-2d36c582cbbe" data-host-url="/stats" data-auto-pageview="false" data-exclude-search="true" data-exclude-hash="true" data-before-send="sanitizeUmamiPayload"></script>
 </head>
 <body>
 
@@ -297,9 +300,9 @@ footer .wrap-wide{display:flex;justify-content:space-between;gap:14px;flex-wrap:
   <p class="seclabel">Sezione — la scala di fuga</p>
   <h2>Cinque passi, dal più semplice</h2>
   <ol class="ladder">
-    <li><div><h3>Smetti di alimentare i servizi che aderiscono</h3><p class="effort">Minuti · gratis</p><p>Sposta le conversazioni private su <a href="https://signal.org" data-umami-event="cta_click" data-umami-event-cta="switch-signal" data-umami-event-location="#ladder">Signal</a> e la posta privata su <a href="https://proton.me" data-umami-event="cta_click" data-umami-event-cta="switch-proton" data-umami-event-location="#ladder">Proton</a> o <a href="https://tuta.com" data-umami-event="cta_click" data-umami-event-cta="switch-tuta" data-umami-event-location="#ladder">Tuta</a>. Gmail, Instagram DM e Snapchat hanno partecipato alla scansione dei contenuti per anni — questo passo conta a prescindere da qualsiasi voto futuro.</p></div></li>
-    <li><div><h3>Porta con te le persone con cui parli</h3><p class="effort">Un pomeriggio · gratis</p><p>Una messaggeria cifrata che usi da solo è inutile. Sposta le tue tre chat di gruppo più importanti. Per tutto ciò che è davvero sensibile, usa <a href="https://simplex.chat" data-umami-event="cta_click" data-umami-event-cta="switch-simplex" data-umami-event-location="#ladder">SimpleX</a> — nessun numero di telefono, nessun nome utente, nessun account collegato a te.</p></div></li>
-    <li><div><h3>Riduci la sorveglianza che porti già con te</h3><p class="effort">Un weekend · un Pixel supportato</p><p><a href="https://grapheneos.org" data-umami-event="cta_click" data-umami-event-cta="switch-grapheneos" data-umami-event-location="#ladder">GrapheneOS</a> rimuove il livello di telemetria di Google. Sii lucido: questo non sconfigge la scansione dentro le app — rimuove un livello più ampio e già attivo che sta sotto.</p></div></li>
+    <li><div><h3>Smetti di alimentare i servizi che aderiscono</h3><p class="effort">Minuti · gratis</p><p>Sposta le conversazioni private su <a href="https://signal.org" data-track-element="signal">Signal</a> e la posta privata su <a href="https://proton.me" data-track-element="proton">Proton</a> o <a href="https://tuta.com" data-track-element="tuta">Tuta</a>. Gmail, Instagram DM e Snapchat hanno partecipato alla scansione dei contenuti per anni — questo passo conta a prescindere da qualsiasi voto futuro.</p></div></li>
+    <li><div><h3>Porta con te le persone con cui parli</h3><p class="effort">Un pomeriggio · gratis</p><p>Una messaggeria cifrata che usi da solo è inutile. Sposta le tue tre chat di gruppo più importanti. Per tutto ciò che è davvero sensibile, usa <a href="https://simplex.chat" data-track-element="simplex">SimpleX</a> — nessun numero di telefono, nessun nome utente, nessun account collegato a te.</p></div></li>
+    <li><div><h3>Riduci la sorveglianza che porti già con te</h3><p class="effort">Un weekend · un Pixel supportato</p><p><a href="https://grapheneos.org" data-track-element="grapheneos">GrapheneOS</a> rimuove il livello di telemetria di Google. Sii lucido: questo non sconfigge la scansione dentro le app — rimuove un livello più ampio e già attivo che sta sotto.</p></div></li>
     <li><div><h3>Applica disciplina sui metadati</h3><p class="effort">Continuo · gratis</p><p>Con chi parli e quando trapela anche dalle app cifrate. Separa le identità per contesto. Verifica di persona i numeri di sicurezza per chiunque sia sensibile. Considera l’accesso a qualsiasi app gestita centralmente come revocabile.</p></div></li>
     <li><div><h3>Gestisci la tua infrastruttura</h3><p class="effort">Settimane · competenze da sysadmin</p><p>Un server Matrix o XMPP autogestito per una piccola cerchia fidata è l’unico gradino che non si basa sulla promessa di resistenza di un’azienda. Diventi tu stesso il fornitore — plausibilmente fuori dall’ambito commerciale delle regole, anche se questa interpretazione non è mai stata testata.</p></div></li>
   </ol>
@@ -312,6 +315,10 @@ footer .wrap-wide{display:flex;justify-content:space-between;gap:14px;flex-wrap:
   <form class="subform" id="subform" data-locale="it">
     <label for="email" style="position:absolute;left:-9999px">Indirizzo email</label>
     <input type="email" id="email" name="email" placeholder="tu@esempio.com" required autocomplete="email">
+    <label class="attribution-consent" for="attribution-consent">
+      <input type="checkbox" id="attribution-consent" name="attribution-consent" value="yes">
+      <span>Facoltativo: consenti di associare alla tua email, presso il nostro fornitore di posta Resend, i tag della campagna, il nome host di provenienza e la pagina di ingresso, per misurare quali canali portano iscrizioni. Salviamo solo il tipo di identificativo del clic pubblicitario, mai il suo valore né URL completi. Lascia la casella deselezionata per non associare queste fonti alla tua email. Per revocare il consenso in seguito, scrivi a corrections@escapechatcontrol.com.</span>
+    </label>
     <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:1px;width:1px">
     <button type="submit">Ricevi l’avviso</button>
   </form>
@@ -349,7 +356,7 @@ footer .wrap-wide{display:flex;justify-content:space-between;gap:14px;flex-wrap:
 </main>
 
 <footer><div class="wrap-wide">
-  <span>Imparziale. Nessuna pubblicità. Solo analisi anonime e senza cookie — autogestite, mai condivise o vendute.</span>
+  <span>Imparziale. Nessuna pubblicità. Le analisi interne senza cookie registrano le pagine viste e i clic su link fissi. Le fonti facoltative sono salvate con la tua email da Resend, il nostro fornitore di posta; senza URL completi né identificativi di clic pubblicitari. Non vendiamo questi dati. Richieste sulla privacy: <a href="mailto:corrections@escapechatcontrol.com">corrections@escapechatcontrol.com</a>.</span>
   <span>Realizzato da <a href="https://x.com/melowen" rel="me">Mel</a> · <span class="mono">v2026.07.10</span></span>
 </div></footer>
 
@@ -364,12 +371,13 @@ footer .wrap-wide{display:flex;justify-content:space-between;gap:14px;flex-wrap:
     var email=document.getElementById('email').value.trim();
     var hp=document.getElementById('website').value;
     msg.textContent=MSG.subscribing;
-    fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,website:hp,locale:loc})})
+    var attribution=window.EscapeChatTrackingBrowser?window.EscapeChatTrackingBrowser.signupAttribution():{consent_state:'denied'};
+    fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,website:hp,locale:loc,attribution:attribution})})
       .then(function(r){return r.json().catch(function(){return{};}).then(function(b){return{ok:r.ok,body:b};});})
       .then(function(res){
         if(res.ok){
-          msg.textContent=MSG.done;form.reset();
-          try{if(window.umami&&typeof window.umami.track==='function'){window.umami.track('lead_submitted',{form:'subscribe',location:window.location.pathname});}}catch(e){}
+          msg.textContent=MSG.done;document.getElementById('email').value='';
+          try{if(window.EscapeChatTrackingBrowser){window.EscapeChatTrackingBrowser.leadSubmitted(attribution);}}catch(e){}
         }
         else{msg.textContent=(res.body&&res.body.error)||MSG.generic;}
       })

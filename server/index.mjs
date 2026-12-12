@@ -20,6 +20,7 @@ import { resolve, join, extname, relative } from "node:path";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Resend } from "resend";
+import { isBlogRequest, proxyBlog } from "./autoseo-proxy.mjs";
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const PORT = Number(process.env.PORT || 80);
@@ -200,6 +201,7 @@ function redirect301(res, location) {
 }
 
 const server = createServer((req, res) => {
+  if (isBlogRequest(req)) return proxyBlog(req, res, "escapechatcontrol.com");
   const url = new URL(req.url, "http://localhost");
 
   if (req.method === "GET" && url.pathname === "/stats/script.js") {

@@ -43,3 +43,4 @@ Allow: /
 Disallow: /stats/
 
 Sitemap: https://escapechatcontrol.com/sitemap.xml
+Sitemap: https://escapechatcontrol.com/blog/sitemap.xml

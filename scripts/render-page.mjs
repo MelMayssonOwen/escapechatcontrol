@@ -228,6 +228,7 @@ ${sourceItems}
 
 <footer><div class="wrap-wide">
   <span>${c.footer.tagline}</span>
+  <span><a href="/blog/">${({ en: "Guides", es: "Guías", fr: "Guides", it: "Guide", pt: "Guias" })[locale]}</a></span>
   <span>${c.footer.builtBy}</span>
 </div></footer>
 
